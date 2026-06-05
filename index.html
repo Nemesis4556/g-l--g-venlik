@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güçlü Güvenlik | Güvenliğin Yeni Standartı</title>
+    <meta name="description" content="Güçlü Güvenlik - Yaşam ve çalışma alanlarınız için premium güvenlik kamera sistemleri, akıllı entegrasyon ve 7/24 teknik destek.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <span class="loading-logo-accent">GÜÇLÜ</span> GÜVENLİK
+        </div>
+        <div class="loading-bar">
+            <div class="loading-bar-fill"></div>
+        </div>
+    </div>
+
+    <div class="grain-overlay"></div>
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Çerez izni">
+        <div class="cookie-content">
+            <p class="cookie-text">
+                Sitemizi daha iyi deneyim sunmak için çerezleri kullanıyoruz.
+                <a href="#" class="cookie-link">Çerez Politikası</a>'nı inceleyebilirsiniz.
+            </p>
+            <div class="cookie-actions">
+                <button class="btn btn-secondary btn-sm" id="cookieReject">Reddet</button>
+                <button class="btn btn-primary btn-sm" id="cookieAccept">Kabul Et</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="section-navigator" id="sectionNavigator" aria-label="Bölüm navigasyonu">
+        <a href="#hero" class="section-dot active" data-section="hero" aria-label="Hero"></a>
+        <a href="#clients" class="section-dot" data-section="clients" aria-label="Müşteriler"></a>
+        <a href="#services" class="section-dot" data-section="services" aria-label="Hizmetler"></a>
+        <a href="#portfolio" class="section-dot" data-section="portfolio" aria-label="Portfolyo"></a>
+        <a href="#vision" class="section-dot" data-section="vision" aria-label="Vizyon"></a>
+        <a href="#process" class="section-dot" data-section="process" aria-label="Süreç"></a>
+        <a href="#team" class="section-dot" data-section="team" aria-label="Ekip"></a>
+        <a href="#pricing" class="section-dot" data-section="pricing" aria-label="Fiyatlandırma"></a>
+        <a href="#testimonials" class="section-dot" data-section="testimonials" aria-label="Referanslar"></a>
+        <a href="#insights" class="section-dot" data-section="insights" aria-label="Blog"></a>
+        <a href="#faq" class="section-dot" data-section="faq" aria-label="SSS"></a>
+        <a href="#contact" class="section-dot" data-section="contact" aria-label="İletişim"></a>
+    </nav>
+
+    <div class="cmd-palette" id="cmdPalette" role="dialog" aria-modal="true" hidden>
+        <div class="cmd-palette-backdrop" id="cmdBackdrop"></div>
+        <div class="cmd-palette-modal">
+            <div class="cmd-palette-header">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" class="cmd-palette-input" id="cmdInput" placeholder="Komut veya bölüm ara..." autocomplete="off">
+                <kbd class="cmd-kbd">ESC</kbd>
+            </div>
+            <div class="cmd-palette-body" id="cmdBody">
+                <div class="cmd-group">
+                    <span class="cmd-group-label">Navigasyon</span>
+                    <button class="cmd-item" data-action="scroll" data-target="#services"><span class="cmd-icon">→</span><span class="cmd-text">Çözümlerimiz</span><span class="cmd-hint">#services</span></button>
+                    <button class="cmd-item" data-action="scroll" data-target="#portfolio"><span class="cmd-icon">→</span><span class="cmd-text">Portfolyo</span><span class="cmd-hint">#portfolio</span></button>
+                    <button class="cmd-item" data-action="scroll" data-target="#pricing"><span class="cmd-icon">→</span><span class="cmd-text">Fiyatlandırma</span><span class="cmd-hint">#pricing</span></button>
+                    <button class="cmd-item" data-action="scroll" data-target="#contact"><span class="cmd-icon">→</span><span class="cmd-text">İletişim</span><span class="cmd-hint">#contact</span></button>
+                </div>
+                <div class="cmd-group">
+                    <span class="cmd-group-label">Eylem</span>
+                    <button class="cmd-item" data-action="email"><span class="cmd-icon">✉</span><span class="cmd-text">E-posta Gönder</span><span class="cmd-hint">info@gucluguvenlik.com</span></button>
+                    <button class="cmd-item" data-action="whatsapp"><span class="cmd-icon">💬</span><span class="cmd-text">WhatsApp Aç</span><span class="cmd-hint">+90 555 123 45 67</span></button>
+                    <button class="cmd-item" data-action="copy"><span class="cmd-icon">📋</span><span class="cmd-text">E-posta Adresini Kopyala</span><span class="cmd-hint">Clipboard</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="site-header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text">Güçlü</span><span class="logo-accent">Güvenlik</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="#services" class="nav-link">Çözümlerimiz</a>
+                <a href="#portfolio" class="nav-link">Portfolyo</a>
+                <a href="#pricing" class="nav-link">Fiyatlandırma</a>
+                <a href="#insights" class="nav-link">Blog</a>
+                <a href="#contact" class="nav-link nav-link--cta">Hızlı Keşif</a>
+                <button class="nav-kbd" id="navKbdTrigger" aria-label="Komut paleti aç">
+                    <kbd>⌘</kbd><kbd>K</kbd>
+                </button>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menü">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <p class="hero-eyebrow">Premium Güvenlik Çözümleri</p>
+                <h1 class="hero-title">
+                    Güvenliğin Yeni<br>
+                    <span class="text-accent">Standartı.</span>
+                </h1>
+                <p class="hero-desc">
+                    Yaşam ve çalışma alanlarınız için tavizsiz, premium güvenlik çözümleri.
+                    Profesyonel kamera montajı ve akıllı entegrasyon.
+                </p>
+                <div class="hero-actions">
+                    <a href="#services" class="btn btn-primary">Çözümleri İncele</a>
+                    <a href="#contact" class="btn btn-secondary">Keşif Talep Et</a>
+                </div>
+            </div>
+
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <span class="meta-number" data-count="40">0</span>
+                    <span class="meta-label">Tamamlanan Kurulum</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-number" data-count="15">0</span>
+                    <span class="meta-label">Aktif Güvenlik Noktası</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-number" data-count="100" data-suffix="%">0</span>
+                    <span class="meta-label">Müşteri Memnuniyeti</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <span class="scroll-line"></span>
+        </div>
+    </section>
+
+    <section class="clients" id="clients">
+        <div class="container">
+            <p class="clients-eyebrow">Güvenilen ortaklar</p>
+            <div class="clients-grid">
+                <div class="client-logo"><span class="client-name">Luxe Residence</span></div>
+                <div class="client-logo"><span class="client-name">Atlas Plaza</span></div>
+                <div class="client-logo"><span class="client-name">Gold Holding</span></div>
+                <div class="client-logo"><span class="client-name">Merkez Bankası</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Çekirdek Modüller</span>
+                <h2 class="section-title">Uzmanlık alanlarımız</h2>
+                <p class="section-desc">
+                    Her projeye özel çözümler üretiyor, teknolojiyi yaşam ve iş stratejinizin
+                    bir parçası haline getiriyoruz.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    </div>
+                    <h3 class="service-title">Profesyonel Kamera Sistemleri</h3>
+                    <p class="service-text">
+                        4K çözünürlük, gece görüşü ve yapay zeka analitiği ile donatılmış
+                        endüstri standardı güvenlik altyapısı.
+                    </p>
+                    <ul class="service-list">
+                        <li>4K & Gece Görüşü</li>
+                        <li>AI Hareket Analitiği</li>
+                        <li>Hava Koşullarına Dayanıklılık</li>
+                    </ul>
+                    <a href="#contact" class="service-link">Detaylı Bilgi →</a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3 class="service-title">Akıllı Ev & Ofis Entegrasyonu</h3>
+                    <p class="service-text">
+                        Mobil kontrol, bulut depolama ve otomasyon altyapısı ile
+                        mevcut sistemlerinizle sorunsuz entegrasyon.
+                    </p>
+                    <ul class="service-list">
+                        <li>Uzaktan Erişim</li>
+                        <li>Bulut & Yerel Kayıt</li>
+                        <li>Otomasyon Senaryoları</li>
+                    </ul>
+                    <a href="#contact" class="service-link">Detaylı Bilgi →</a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="service-title">7/24 Proaktif Destek</h3>
+                    <p class="service-text">
+                        Kesintisiz teknik takip, anında müdahale ve periyodik bakım
+                        ile sürekliliği garanti altına alıyoruz.
+                    </p>
+                    <ul class="service-list">
+                        <li>Anında Müdahale</li>
+                        <li>Periyodik Bakım</li>
+                        <li>Sistem İzleme</li>
+                    </ul>
+                    <a href="#contact" class="service-link">Detaylı Bilgi →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Seçilmiş Çalışmalar</span>
+                <h2 class="section-title">Portfolyo</h2>
+                <p class="section-desc">
+                    Gerçek projeler, gerçek sonuçlar. Her biri strateji, montaj ve
+                    teknolojinin birleşimi.
+                </p>
+            </div>
+
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="residential">Konut</button>
+                <button class="filter-btn" data-filter="commercial">Ticari</button>
+                <button class="filter-btn" data-filter="industrial">Endüstriyel</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <article class="portfolio-item portfolio-item--large" data-category="residential">
+                    <div class="portfolio-image">
+                        <img src="assets/projects/luxe-residence.jpg" loading="lazy" alt="Luxe Residence Güvenlik Sistemi" class="portfolio-img lqip-blur" onload="this.classList.remove('lqip-blur')">
+                        <div class="portfolio-overlay">
+                            <span class="portfolio-tag">Konut & Akıllı Sistem</span>
+                            <h3 class="portfolio-title">Luxe Residence</h3>
+                            <p class="portfolio-category">12 Kamera • Gece Görüşü • Mobil Entegrasyon</p>
+                            <div class="portfolio-metrics">
+                                <span class="metric">4K Çözünürlük</span>
+                                <span class="metric">Tam Kapsama</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="portfolio-item" data-category="commercial">
+                    <div class="portfolio-image">
+                        <img src="assets/projects/atlas-plaza.jpg" loading="lazy" alt="Atlas Plaza Kamera Altyapısı" class="portfolio-img lqip-blur" onload="this.classList.remove('lqip-blur')">
+                        <div class="portfolio-overlay">
+                            <span class="portfolio-tag">Ticari Bina</span>
+                            <h3 class="portfolio-title">Atlas Plaza</h3>
+                            <p class="portfolio-category">24 Kamera • Merkezi Yönetim • Bulut Kayıt</p>
+                            <div class="portfolio-metrics">
+                                <span class="metric">Yüksek Performans</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="portfolio-item" data-category="residential">
+                    <div class="portfolio-image">
+                        <img src="assets/projects/gold-residence.jpg" loading="lazy" alt="Gold Residence Akıllı Güvenlik" class="portfolio-img lqip-blur" onload="this.classList.remove('lqip-blur')">
+                        <div class="portfolio-overlay">
+                            <span class="portfolio-tag">Villa & Akıllı Ev</span>
+                            <h3 class="portfolio-title">Gold Residence</h3>
+                            <p class="portfolio-category">8 Kamera • Akıllı Sensör • Otomasyon</p>
+                            <div class="portfolio-metrics">
+                                <span class="metric">Kullanıcı Odaklı</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="portfolio-item portfolio-item--wide" data-category="industrial">
+                    <div class="portfolio-image">
+                        <img src="assets/projects/secure-holding.jpg" loading="lazy" alt="Secure Holding Endüstriyel Güvenlik" class="portfolio-img lqip-blur" onload="this.classList.remove('lqip-blur')">
+                        <div class="portfolio-overlay">
+                            <span class="portfolio-tag">Endüstriyel Tesis</span>
+                            <h3 class="portfolio-title">Secure Holding</h3>
+                            <p class="portfolio-category">36 Kamera • Termal Analiz • 7/24 Nöbet</p>
+                            <div class="portfolio-metrics">
+                                <span class="metric">Gelişmiş UX</span>
+                                <span class="metric">Hızlı Müdahale</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision" id="vision">
+        <div class="container">
+            <div class="vision-layout">
+                <div class="vision-content">
+                    <span class="section-eyebrow">Vizyon</span>
+                    <h2 class="section-title">Sadece ekipman<br>değil, <span class="text-accent">huzur</span><br>kuruyoruz.</h2>
+                    <p class="vision-text">
+                        Güçlü Güvenlik, yerel bir girişim olarak başlayıp kısa sürede
+                        ulusal projelere imza atan bir güvenlik teknolojisi firması.
+                        Amacımız, her büyüklükteki yaşam ve çalışma alanına dünya
+                        standartlarında güvenlik altyapıları sunmak.
+                    </p>
+                    <p class="vision-text">
+                        İnanıyoruz ki iyi güvenlik sadece kamera değil, aynı zamanda
+                        huzur stratejisidir. Her montaj, müşterimizin güvenliğine
+                        hizmet eder.
+                    </p>
+                    <div class="vision-stats">
+                        <div class="v-stat">
+                            <span class="v-stat-num">2024</span>
+                            <span class="v-stat-label">Kuruluş</span>
+                        </div>
+                        <div class="v-stat">
+                            <span class="v-stat-num">15+</span>
+                            <span class="v-stat-label">Aktif Müşteri</span>
+                        </div>
+                        <div class="v-stat">
+                            <span class="v-stat-num">∞</span>
+                            <span class="v-stat-label">Büyüme Hedefi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vision-visual">
+                    <div class="vision-card">
+                        <div class="vision-card-header">
+                            <span class="v-dot"></span>
+                            <span class="v-status">Sistem Aktif</span>
+                        </div>
+                        <div class="vision-card-body">
+                            <div class="v-line"><span class="v-label">Node</span><span class="v-value">guvenlik_01</span></div>
+                            <div class="v-line"><span class="v-label">Status</span><span class="v-value v-value--ok">ONLINE</span></div>
+                            <div class="v-line"><span class="v-label">Uptime</span><span class="v-value" id="uptime">99.9%</span></div>
+                            <div class="v-line"><span class="v-label">Latency</span><span class="v-value" id="latency">12ms</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header section-header--center">
+                <span class="section-eyebrow">Süreç</span>
+                <h2 class="section-title">Nasıl çalışırız?</h2>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <span class="process-num">01</span>
+                    <h3 class="process-title">Keşif</h3>
+                    <p class="process-text">Alanınızı, risk noktalarını ve ihtiyaçlarınızı detaylıca inceler, özel çözüm önerisi sunarız.</p>
+                </div>
+                <div class="process-step">
+                    <span class="process-num">02</span>
+                    <h3 class="process-title">Sistem Tasarımı</h3>
+                    <p class="process-text">Kamera tipi, açısı ve altyapı planını birlikte oluşturur, şeffaf fiyatlandırma sunarız.</p>
+                </div>
+                <div class="process-step">
+                    <span class="process-num">03</span>
+                    <h3 class="process-title">Montaj & Entegrasyon</h3>
+                    <p class="process-text">Profesyonel ekibimizle temiz montaj, kablolama ve yazılım entegrasyonu gerçekleştiririz.</p>
+                </div>
+                <div class="process-step">
+                    <span class="process-num">04</span>
+                    <h3 class="process-title">7/24 Aktivasyon</h3>
+                    <p class="process-text">Sistemi devreye alır, kullanım eğitimi verir ve sürekli destek kanalını açarız.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-header section-header--center">
+                <span class="section-eyebrow">Ekip</span>
+                <h2 class="section-title">Takımımızla tanışın</h2>
+                <p class="section-desc">Tutkulu ve sonuç odaklı uzmanlar.</p>
+            </div>
+
+            <div class="team-grid team-grid--single">
+                <article class="team-card team-card--featured">
+                    <div class="team-avatar" style="background: linear-gradient(135deg, #D4AF37, #8B6914);">AY</div>
+                    <h3 class="team-name">Halil GÜÇLÜ</h3>
+                    <p class="team-role">Kurucu & Güvenlik Teknoloji Uzmanı</p>
+                    <p class="team-bio">Güvenlik dünyasında başarı, geçmişin hantal sistemleriyle değil; çevik, modern ve akıllı mimarilerle elde edilir. Kusursuz bir güvenlik deneyimi için <strong>'mobil öncelikli'</strong> montaj anlayışını mottomuz olarak benimsiyor; projelerimizi ileri seviye siber güvenlik prensipleriyle sağlamlaştırıyoruz.</p>
+                    <div class="team-social">
+                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header section-header--center">
+                <span class="section-eyebrow">Fiyatlandırma</span>
+                <h2 class="section-title">Şeffaf ve net paketler</h2>
+                <p class="section-desc">Her bütçeye ve ihtiyaca uygun çözümler. Gizli maliyet yok.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <article class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Starter</h3>
+                        <p class="pricing-desc">Ev ve küçük ofisler için</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-amount">₺7.000</span>
+                        <span class="price-period">/paket</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>4 kameralı temel sistem</li>
+                        <li>Gece görüşü & hareket algı</li>
+                        <li>Mobil uygulama kurulumu</li>
+                        <li>1 ay teknik destek</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary btn-full">Teklif Al</a>
+                </article>
+
+                <article class="pricing-card pricing-card--featured">
+                    <div class="pricing-badge">En Popüler</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Growth</h3>
+                        <p class="pricing-desc">Orta ölçekli işletmeler için</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-amount">₺20.000</span>
+                        <span class="price-period">/paket</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>8 kameralı gelişmiş sistem</li>
+                        <li>Akıllı ev entegrasyonu</li>
+                        <li>Bulut & yerel kayıt</li>
+                        <li>3 ay bakım & destek</li>
+                        <li>7/24 uzaktan izleme</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary btn-full">Teklif Al</a>
+                </article>
+
+                <article class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Enterprise</h3>
+                        <p class="pricing-desc">Endüstriyel tesisler için</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-amount">Özel</span>
+                        <span class="price-period">fiyatlandırma</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>16+ kamera & termal seçenek</li>
+                        <li>Özel yazılım entegrasyonu</li>
+                        <li>Periyodik bakım SLA</li>
+                        <li>7/24 yerinde destek</li>
+                        <li>Anında müdahale ekibi</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary btn-full">İletişime Geç</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header section-header--center">
+                <span class="section-eyebrow">Referanslar</span>
+                <h2 class="section-title">Müşterilerimiz ne diyor?</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <blockquote class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-quote">"Villa kompleksimiz için kurulan 12 kameralı sistem sayesinde gece görüşü ve mobil erişim mükemmel çalışıyor. Montaj ekibi çok profesyoneldi."</p>
+                    <footer class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #D4AF37, #8B6914);">AK</div>
+                        <div class="testimonial-info">
+                            <span class="testimonial-name">Ayşe Kaya</span>
+                            <span class="testimonial-role">Luxe Residence Yöneticisi</span>
+                        </div>
+                    </footer>
+                </blockquote>
+
+                <blockquote class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-quote">"Plaza güvenliğimiz için kurulan merkezi yönetim sistemi, 24 kamerayı tek noktadan kontrol etmemizi sağlıyor. Altyapı son derece stabil."</p>
+                    <footer class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #B8860B, #D4AF37);">MÖ</div>
+                        <div class="testimonial-info">
+                            <span class="testimonial-name">Mehmet Öz</span>
+                            <span class="testimonial-role">Atlas Plaza Müdürü</span>
+                        </div>
+                    </footer>
+                </blockquote>
+
+                <blockquote class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-quote">"Fabrikamızın 36 kameralı endüstriyel güvenlik altyapısı tam istediğimiz gibi oldu. Termal analiz ve anında müdahale özellikleri hayat kurtarıcı."</p>
+                    <footer class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #8B6914, #D4AF37);">CD</div>
+                        <div class="testimonial-info">
+                            <span class="testimonial-name">Canan Demir</span>
+                            <span class="testimonial-role">Secure Holding CEO</span>
+                        </div>
+                    </footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <section class="insights" id="insights">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Insights</span>
+                <h2 class="section-title">Son yazılar</h2>
+                <p class="section-desc">Güvenlik teknolojileri ve sistemleri üzerine düşüncelerimiz.</p>
+            </div>
+
+            <div class="insights-grid">
+                <article class="insight-card">
+                    <div class="insight-meta">
+                        <span class="insight-tag">Teknik</span>
+                        <span class="insight-date">15 May 2026</span>
+                    </div>
+                    <h3 class="insight-title">AI Destekli Kamera Sistemleri: 2026 Rehberi</h3>
+                    <p class="insight-excerpt">Yapay zeka entegreli güvenlik kameralarının gerçek dünya performansını ve maliyet-etkinliğini inceledik.</p>
+                    <a href="#" class="insight-link">Devamını Oku →</a>
+                </article>
+
+                <article class="insight-card">
+                    <div class="insight-meta">
+                        <span class="insight-tag">Strateji</span>
+                        <span class="insight-date">02 May 2026</span>
+                    </div>
+                    <h3 class="insight-title">Akıllı Ev Güvenliği: Kapsamlı Kurulum Rehberi</h3>
+                    <p class="insight-excerpt">Mobil entegrasyon, bulut kayıt ve otomasyon senaryolarının bir arada nasıl çalıştığını açıklıyoruz.</p>
+                    <a href="#" class="insight-link">Devamını Oku →</a>
+                </article>
+
+                <article class="insight-card">
+                    <div class="insight-meta">
+                        <span class="insight-tag">Endüstriyel</span>
+                        <span class="insight-date">18 Nis 2026</span>
+                    </div>
+                    <h3 class="insight-title">Endüstriyel Tesis Güvenliği ve Termal Analiz</h3>
+                    <p class="insight-excerpt">Büyük ölçekli üretim tesisleri için kamera ağı tasarımı ve termal algılama stratejileri.</p>
+                    <a href="#" class="insight-link">Devamını Oku →</a>
+                </article>
+            </div>
+
+            <div class="insights-footer">
+                <a href="#" class="btn btn-secondary">Tüm Yazılar →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header section-header--center">
+                <span class="section-eyebrow">SSS</span>
+                <h2 class="section-title">Sıkça sorulan sorular</h2>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>Bir montaj projesinin süresi ne kadar?</span>
+                        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Proje kapsamına göre değişir. 4 kameralı bir ev sistemi 1 gün, kapsamlı bir endüstriyel kurulum ise 3-5 gün sürer. Keşif sonrası net zaman çizelgesi sunarız.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>Hangi kamera markalarıyla çalışıyorsunuz?</span>
+                        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Hikvision, Dahua, Axis ve Bosch gibi endüstri liderleriyle çalışıyoruz. Ayrıca özel projeler için uygun maliyetli ve yüksek performanslı alternatifler de sunuyoruz.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>Mevcut sistemimizi güncelleyebilir misiniz?</span>
+                        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Evet. Mevcut analog veya IP altyapınızı analiz edip, en verimli yükseltme yol haritasını çıkarıyoruz. Kablolama ve kayıt cihazı değişimi de dahil.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>Montaj sonrası destek sağlıyor musunuz?</span>
+                        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Tüm paketlerimizde 30 günlük garanti ve eğitim sunuyoruz. Aylık bakım sözleşmelerimizle periyodik kontrol, yazılım güncellemesi ve uzaktan destek sağlıyoruz.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>Fiyatlandırma nasıl yapılıyor?</span>
+                        <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Keşif aşamasından sonra kamera adedi, kablolama mesafesi ve entegrasyon ihtiyacına göre sabit fiyat teklifi sunuyoruz. İlk keşif görüşmemiz ücretsizdir.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <span class="section-eyebrow">İletişim</span>
+                    <h2 class="section-title">Projenizi konuşalım.</h2>
+                    <p class="contact-desc">
+                        Güvenlik ihtiyacınızı değerlendirelim; ücretsiz keşif ve
+                        fiyat teklifi için bir mesaj yeterli.
+                    </p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="contact-label">E-posta</span>
+                            <a href="mailto:info@gucluguvenlik.com" class="contact-value">info@gucluguvenlik.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Telefon</span>
+                            <a href="tel:+905551234567" class="contact-value">+90 555 123 45 67</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Konum</span>
+                            <span class="contact-value">Manisa, Türkiye</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Çalışma Saatleri</span>
+                            <span class="contact-value">Pzt-Cum: 09:00 - 18:00</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-social">
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">Instagram</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">WhatsApp</a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/FORM_ID" method="POST" novalidate>
+                    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+                    <input type="hidden" name="_subject" value="Yeni iletişim formu gönderimi — Güçlü Güvenlik">
+
+                    <div class="form-group">
+                        <label for="name" class="form-label">İsim</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="Adınız" required maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">E-posta</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="ornek@mail.com" required maxlength="254">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Telefon (Opsiyonel)</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="05XX XXX XX XX" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="service" class="form-label">Hizmet</label>
+                        <select id="service" name="service" class="form-input form-select">
+                            <option value="">Hizmet seçin</option>
+                            <option value="kamera">Kamera Sistemleri</option>
+                            <option value="akilli">Akıllı Entegrasyon</option>
+                            <option value="destek">7/24 Destek</option>
+                            <option value="other">Diğer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="budget" class="form-label">Bütçe Aralığı</label>
+                        <select id="budget" name="budget" class="form-input form-select">
+                            <option value="">Seçin</option>
+                            <option value="7-15">₺7.000 - ₺15.000</option>
+                            <option value="15-30">₺15.000 - ₺30.000</option>
+                            <option value="30+">₺30.000+</option>
+                            <option value="unknown">Henüz bilmiyorum</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Mesaj</label>
+                        <textarea id="message" name="message" class="form-input form-textarea" placeholder="Projenizden kısaca bahsedin..." rows="4" maxlength="2000"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Gönder</button>
+
+                    <p class="form-security-note">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        Formspree spam koruması ve Honeypot aktiftir. Verileriniz KVKK kapsamında korunur.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-layout">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-text">Güçlü</span><span class="logo-accent">Güvenlik</span>
+                    </a>
+                    <p class="footer-copy">Premium güvenlik kamera montaj ve satış firması. Yaşam ve iş alanlarınız için huzur.</p>
+                    <div class="footer-social">
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">Instagram</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="footer-columns">
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Hizmetler</h4>
+                        <nav class="footer-nav">
+                            <a href="#services" class="footer-link">Kamera Sistemleri</a>
+                            <a href="#services" class="footer-link">Akıllı Entegrasyon</a>
+                            <a href="#services" class="footer-link">7/24 Destek</a>
+                        </nav>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Şirket</h4>
+                        <nav class="footer-nav">
+                            <a href="#vision" class="footer-link">Hakkımızda</a>
+                            <a href="#team" class="footer-link">Ekip</a>
+                            <a href="#insights" class="footer-link">Blog</a>
+                            <a href="#" class="footer-link">Kariyer</a>
+                        </nav>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Yasal</h4>
+                        <nav class="footer-nav">
+                            <a href="#" class="footer-link">Gizlilik Politikası</a>
+                            <a href="#" class="footer-link">KVKK Aydınlatma</a>
+                            <a href="#" class="footer-link">Kullanım Koşulları</a>
+                            <a href="#" class="footer-link">Çerez Politikası</a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span class="footer-copyright">© 2026 Güçlü Güvenlik. Tüm hakları saklıdır.</span>
+                <span class="footer-location">Manisa, Türkiye — TR</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
